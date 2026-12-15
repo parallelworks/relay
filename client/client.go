@@ -199,7 +199,7 @@ func (d *Dialer) doHTTP1(ctx context.Context, r *request) (Conn, *response, erro
 }
 
 func exchangeHTTP1(ctx context.Context, tc *tls.Conn, r *request) (Conn, *response, error) {
-	stop := context.AfterFunc(ctx, func() { tc.SetDeadline(time.Now()) }) //nolint:errcheck,gosec // Unblocks the exchange; its own error reports the cancellation.
+	stop := context.AfterFunc(ctx, func() { _ = tc.SetDeadline(time.Now()) }) //nolint:gosec // Unblocks the exchange; its own error reports the cancellation.
 	req := &http.Request{
 		Method:     http.MethodConnect,
 		URL:        &url.URL{Host: r.authority},
@@ -388,11 +388,11 @@ func nextParam(s string) (name, value, rest string) {
 		switch c := s[i]; {
 		case c == '\\' && i+1 < len(s):
 			i++
-			b.WriteByte(s[i])
+			_ = b.WriteByte(s[i])
 		case c == '"':
 			return name, b.String(), s[i+1:]
 		default:
-			b.WriteByte(c)
+			_ = b.WriteByte(c)
 		}
 	}
 	return name, b.String(), ""

@@ -3,7 +3,7 @@
 ## Requirements
 
 - Go 1.27 (the `toolchain` line in `go.mod` pins the patch release)
-- golangci-lint v2.14.0
+- golangci-lint v2.16.0
 
 ## Before you open a pull request
 

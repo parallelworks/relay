@@ -54,7 +54,7 @@ func (n *Nonces) Issue() string {
 
 func (n *Nonces) mac(b []byte) []byte {
 	m := hmac.New(sha256.New, n.key)
-	m.Write(b)
+	_, _ = m.Write(b)
 	return m.Sum(nil)
 }
 

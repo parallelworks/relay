@@ -227,8 +227,8 @@ func startRelay(t *testing.T, bin, config string) *relayProcess {
 		for sc.Scan() {
 			line := sc.Bytes()
 			p.mu.Lock()
-			p.logs.Write(line)
-			p.logs.WriteByte('\n')
+			_, _ = p.logs.Write(line)
+			_ = p.logs.WriteByte('\n')
 			p.mu.Unlock()
 			var rec struct {
 				Msg    string `json:"msg"`

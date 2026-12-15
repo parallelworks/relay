@@ -73,11 +73,11 @@ func TestBytesSentWithTheRequestHeadReachTheTarget(t *testing.T) {
 	c := nc.(*tls.Conn)
 	defer closeLog(t, c)
 	var req bytes.Buffer
-	req.WriteString("CONNECT " + authority + " HTTP/1.1\r\nHost: " + authority + "\r\n")
+	_, _ = req.WriteString("CONNECT " + authority + " HTTP/1.1\r\nHost: " + authority + "\r\n")
 	if err := h.Write(&req); err != nil {
 		t.Fatal(err)
 	}
-	req.WriteString("\r\nearly")
+	_, _ = req.WriteString("\r\nearly")
 	if _, err := c.Write(req.Bytes()); err != nil {
 		t.Fatal(err)
 	}

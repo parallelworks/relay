@@ -448,9 +448,9 @@ func anchor(heading string) string {
 	for _, r := range strings.ToLower(heading) {
 		switch {
 		case r == ' ':
-			b.WriteByte('-')
+			_ = b.WriteByte('-')
 		case r == '-' || 'a' <= r && r <= 'z' || '0' <= r && r <= '9':
-			b.WriteRune(r)
+			_, _ = b.WriteRune(r)
 		}
 	}
 	return b.String()

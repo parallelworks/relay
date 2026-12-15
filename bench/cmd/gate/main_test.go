@@ -19,7 +19,7 @@ func TestMain(m *testing.M) {
 func results(t *testing.T, lines map[string][]float64) string {
 	t.Helper()
 	var b strings.Builder
-	b.WriteString("goos: linux\ngoarch: amd64\npkg: example\n")
+	_, _ = b.WriteString("goos: linux\ngoarch: amd64\npkg: example\n")
 	for name, values := range lines {
 		for _, v := range values {
 			fmt.Fprintf(&b, "Benchmark%s-8 \t 100 \t %g ns/op \t %g MB/s \t 0 allocs/op\n", name, v, 1e3/v)
